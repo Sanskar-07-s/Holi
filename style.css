@@ -1,0 +1,173 @@
+/* 
+    Holi-Themed Styles for a Modern, Premium Feel 
+    Author: Antigravity Assistant
+*/
+
+/* Custom Color Palette */
+:root {
+    --primary: #FF3366; /* Vibrant Pink */
+    --secondary: #FFCC00; /* Sunny Yellow */
+    --accent: #00CCFF; /* Electric Blue */
+    --green: #33FF66; /* Lime Green */
+    --purple: #9933FF; /* Vivid Purple */
+    --text-light: #ffffff;
+    --glass-bg: rgba(255, 255, 255, 0.15);
+    --glass-border: rgba(255, 255, 255, 0.2);
+    --font-outfit: 'Outfit', sans-serif;
+    --font-playfair: 'Playfair Display', serif;
+}
+
+/* Base Body Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-outfit);
+    background-color: #000;
+    color: var(--text-light);
+    overflow-x: hidden;
+    height: 100vh;
+}
+
+/* Background Canvas & Overlay */
+#holiCanvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    pointer-events: none; /* Allows interaction through it */
+}
+
+/* Background Animated Gradient Overlay */
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -2;
+    background: linear-gradient(-45deg, #231557, #44107a, #ff1361, #fff800);
+    background-size: 400% 400%;
+    animation: gradientShift 15s ease infinite;
+}
+
+@keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* Layout Container */
+.main-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 100vh;
+    padding: 2rem;
+    z-index: 10;
+    text-align: center;
+}
+
+/* UI Components & Typography */
+h1 {
+    font-size: 5rem;
+    font-family: var(--font-playfair);
+    margin-bottom: 0.5rem;
+    background: linear-gradient(to right, #ffcc00, #ff00ff, #00ffff);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 0 10px rgba(0,0,0,0.5));
+}
+
+.subtitle {
+    font-size: 1.5rem;
+    font-weight: 300;
+    margin-bottom: 2rem;
+    opacity: 0.9;
+}
+
+/* Glassmorphism Section */
+.glass {
+    background: var(--glass-bg);
+    backdrop-filter: blur(15px);
+    border: 1px solid var(--glass-border);
+    border-radius: 24px;
+    padding: 2.5rem;
+    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+    max-width: 600px;
+    width: 100%;
+    margin: 2rem 0;
+}
+
+.greeting-box {
+    text-align: center;
+    max-width: 800px;
+}
+
+.greeting-message {
+    font-size: 2rem;
+    font-weight: 500;
+    line-height: 1.4;
+    margin-bottom: 1.5rem;
+    color: #fff;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+}
+
+.signature {
+    font-size: 1.2rem;
+    font-weight: 300;
+    color: var(--secondary);
+    letter-spacing: 1px;
+    font-style: italic;
+    opacity: 0.9;
+}
+
+/* Interaction Tip */
+.interaction-tip {
+    margin-top: 2rem;
+    font-weight: 300;
+    font-style: italic;
+    animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+footer {
+    padding: 2rem;
+    font-size: 0.9rem;
+    opacity: 0.7;
+}
+
+/* Basic Fade Animations */
+.fade-in {
+    animation: fadeIn 1s ease-out forwards;
+    opacity: 0;
+}
+
+.delay-1 { animation-delay: 0.3s; }
+.delay-2 { animation-delay: 0.6s; }
+.delay-3 { animation-delay: 0.9s; }
+.delay-4 { animation-delay: 1.2s; }
+
+@keyframes fadeIn {
+    to { opacity: 1; transform: translateY(0); }
+    from { opacity: 0; transform: translateY(20px); }
+}
+
+/* Responsive Styling */
+@media (max-width: 768px) {
+    h1 { font-size: 3rem; }
+    .subtitle { font-size: 1.1rem; }
+    .glass { padding: 1.5rem; }
+    .input-group { flex-direction: column; }
+}
